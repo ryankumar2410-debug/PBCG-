@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="LhGALX6DLhN3JhZelUwqowTsiPIe2p7dHkMvsETA2sU" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Blue Construction Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════ */
+:root {
+  --ink:    #0e1117;
+  --navy:   #13203a;
+  --steel:  #1e3560;
+  --blue:   #2d5fa6;
+  --sky:    #5b9fd6;
+  --gold:   #c8922a;
+  --amber:  #e8b84b;
+  --cream:  #f4efe6;
+  --sand:   #d8cfc0;
+  --muted:  #8c8070;
+  --white:  #ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--ink);
+  color:var(--cream);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ═══════════════════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════════════════ */
+.page{
+  display:none;
+  min-height:100vh;
+  animation:pageIn 0.5s ease both;
+}
+.page.active{display:block;}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(16px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:999;
+  background:rgba(14,17,23,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(200,146,42,0.2);
+  padding:0 48px;
+  height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  font-family:'Oswald',sans-serif;
+  font-size:22px;font-weight:600;
+  letter-spacing:3px;
+  color:var(--cream);
+  cursor:pointer;
+  text-decoration:none;
+  user-select:none;
+}
+.nav-logo em{color:var(--gold);font-style:normal;}
+
+.nav-links{
+  display:flex;align-items:center;gap:8px;
+}
+.nav-link{
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:500;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);
+  padding:8px 16px;
+  cursor:pointer;
+  border:none;background:transparent;
+  transition:color 0.2s;
+  position:relative;
+}
+.nav-link::after{
+  content:'';
+  position:absolute;bottom:2px;left:16px;right:16px;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);transition:transform 0.2s;
+}
+.nav-link:hover,
+.nav-link.active{color:var(--cream);}
+.nav-link.active::after,
+.nav-link:hover::after{transform:scaleX(1);}
+
+.nav-cta{
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink);
+  background:var(--gold);
+  padding:10px 24px;
+  cursor:pointer;
+  border:none;
+  transition:background 0.2s,transform 0.15s;
+  margin-left:8px;
+}
+.nav-cta:hover{background:var(--amber);transform:translateY(-1px);}
+
+/* Hamburger */
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;border:none;background:none;padding:4px;
+}
+.hamburger span{
+  width:24px;height:2px;background:var(--cream);
+  transition:all 0.3s;display:block;
+}
+.mobile-menu{
+  display:none;
+  position:fixed;top:68px;left:0;right:0;
+  background:rgba(14,17,23,0.98);
+  padding:24px;
+  flex-direction:column;gap:4px;
+  z-index:998;
+  border-bottom:1px solid rgba(200,146,42,0.2);
+}
+.mobile-menu.open{display:flex;}
+.mobile-link{
+  font-size:14px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);padding:12px 8px;
+  cursor:pointer;border:none;background:none;
+  text-align:left;font-family:'DM Sans',sans-serif;font-weight:500;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  transition:color 0.2s;
+}
+.mobile-link:hover,.mobile-link.active{color:var(--gold);}
+
+/* ═══════════════════════════════════════════
+   SHARED COMPONENTS
+═══════════════════════════════════════════ */
+.page-wrap{
+  padding:120px 64px 80px;
+  max-width:1360px;
+  margin:0 auto;
+}
+.eyebrow{
+  font-size:11px;letter-spacing:5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;display:block;
+  font-family:'DM Sans',sans-serif;font-weight:500;
+}
+h1,h2,h3{font-family:'Oswald',sans-serif;}
+h1{font-size:clamp(56px,8vw,100px);line-height:0.92;letter-spacing:2px;font-weight:700;}
+h2{font-size:clamp(40px,5vw,64px);line-height:0.95;letter-spacing:2px;font-weight:600;}
+h3{font-size:clamp(22px,3vw,30px);letter-spacing:1px;font-weight:500;}
+.gold{color:var(--gold);}
+.divider{
+  width:60px;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--amber));
+  margin:20px 0 32px;
+}
+.divider.center{margin:20px auto 32px;}
+
+.btn{
+  display:inline-block;
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:15px 36px;cursor:pointer;border:none;
+  text-decoration:none;transition:all 0.2s;
+}
+.btn-gold{background:var(--gold);color:var(--ink);}
+.btn-gold:hover{background:var(--amber);transform:translateY(-2px);}
+.btn-outline{
+  background:transparent;color:var(--cream);
+  border:1px solid rgba(255,255,255,0.25);
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+
+/* ═══════════════════════════════════════════
+   PAGE 1 — HOME
+═══════════════════════════════════════════ */
+#page-home{background:var(--ink);}
+
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:grid;place-items:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(125deg, rgba(14,17,23,0.96) 45%, rgba(30,53,96,0.75) 100%),
+    url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800&q=80') center/cover no-repeat;
+}
+/* Grid overlay texture */
+.hero-bg::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(200,146,42,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,146,42,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.hero-bg::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:160px;
+  background:linear-gradient(transparent,var(--ink));
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  max-width:900px;
+  padding:0 40px;
+  text-align:center;
+}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(200,146,42,0.12);
+  border:1px solid rgba(200,146,42,0.35);
+  padding:8px 20px;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:36px;
+  font-family:'DM Sans',sans-serif;font-weight:500;
+  animation:fadeUp 0.8s ease both;
+}
+.hero-badge::before{content:'●';font-size:6px;color:var(--gold);}
+
+.hero-content h1{
+  animation:fadeUp 0.8s 0.15s ease both;
+  margin-bottom:28px;
+}
+.hero-content h1 .line2{
+  color:var(--gold);
+  font-style:italic;font-family:'Lora',serif;
+  font-size:clamp(44px,6vw,80px);
+}
+
+.hero-desc{
+  font-family:'Lora',serif;font-style:italic;
+  font-size:18px;line-height:1.75;color:var(--sand);
+  max-width:560px;margin:0 auto 48px;
+  animation:fadeUp 0.8s 0.3s ease both;
+}
+.hero-btns{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 0.8s 0.45s ease both;
+}
+
+/* Floating stat strip */
+.stat-strip{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;gap:56px;align-items:center;
+  z-index:3;
+  animation:fadeUp 0.8s 0.6s ease both;
+}
+.stat-item{text-align:center;}
+.stat-num{
+  font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;
+  color:var(--gold);line-height:1;
+}
+.stat-lbl{
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--muted);margin-top:4px;
+}
+.stat-sep{width:1px;height:44px;background:rgba(255,255,255,0.1);}
+
+/* Home features row */
+.home-features{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;margin-top:80px;
+}
+.hf-card{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  padding:44px 36px;
+  transition:background 0.3s,border-color 0.3s;
+  cursor:pointer;
+}
+.hf-card:hover{
+  background:rgba(37,99,168,0.12);
+  border-color:rgba(200,146,42,0.3);
+}
+.hf-icon{font-size:32px;margin-bottom:20px;display:block;}
+.hf-card h3{font-size:24px;letter-spacing:1.5px;margin-bottom:12px;}
+.hf-card p{font-size:14px;line-height:1.8;color:var(--muted);}
+.hf-arrow{
+  display:inline-block;margin-top:20px;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;
+}
+
+/* ═══════════════════════════════════════════
+   PAGE 2 — ABOUT
+═══════════════════════════════════════════ */
+#page-about{background:var(--ink);}
+
+.about-hero{
+  background:
+    linear-gradient(135deg,rgba(14,17,23,0.95) 50%, rgba(19,32,58,0.9) 100%),
+    url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400&q=80') center/cover no-repeat;
+  padding:160px 64px 80px;
+}
+.about-hero-inner{max-width:1360px;margin:0 auto;}
+.about-hero h1{max-width:700px;margin-bottom:24px;}
+.about-hero .lead{
+  font-family:'Lora',serif;font-style:italic;
+  font-size:20px;line-height:1.8;color:var(--sand);
+  max-width:620px;
+}
+
+.about-body{
+  max-width:1360px;margin:0 auto;
+  padding:80px 64px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+}
+.about-img-wrap{position:relative;}
+.about-img-wrap img{
+  width:100%;height:500px;object-fit:cover;display:block;
+}
+.about-img-wrap::after{
+  content:'';
+  position:absolute;
+  bottom:-16px;right:-16px;
+  width:60%;height:60%;
+  border:2px solid var(--gold);
+  z-index:-1;
+}
+.about-img-caption{
+  position:absolute;bottom:24px;left:24px;
+  background:rgba(14,17,23,0.85);
+  border-left:3px solid var(--gold);
+  padding:14px 20px;
+  font-size:12px;letter-spacing:1px;color:var(--sand);
+}
+
+.about-text-col h2{margin-bottom:8px;}
+.about-text-col p{
+  font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:20px;
+}
+
+.value-list{margin:32px 0;}
+.value-item{
+  display:flex;gap:16px;align-items:flex-start;
+  margin-bottom:20px;
+  padding-bottom:20px;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.value-num{
+  font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;
+  color:rgba(200,146,42,0.2);line-height:1;flex-shrink:0;width:40px;
+}
+.value-body h4{
+  font-family:'Oswald',sans-serif;font-size:18px;letter-spacing:1px;
+  color:var(--cream);margin-bottom:6px;
+}
+.value-body p{font-size:14px;line-height:1.7;color:var(--muted);}
+
+.team-strip{
+  max-width:1360px;margin:0 auto;
+  padding:0 64px 80px;
+}
+.team-strip h2{margin-bottom:8px;}
+.team-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;
+}
+.team-card{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.06);
+  padding:32px;
+}
+.team-icon{
+  width:64px;height:64px;background:var(--steel);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;margin-bottom:20px;
+  border:1px solid rgba(200,146,42,0.2);
+}
+.team-card h3{font-size:20px;letter-spacing:1px;margin-bottom:4px;}
+.team-card .role{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.team-card p{font-size:13px;line-height:1.7;color:var(--muted);}
+
+/* ═══════════════════════════════════════════
+   PAGE 3 — SERVICES
+═══════════════════════════════════════════ */
+#page-services{background:var(--ink);}
+
+.services-hero{
+  background:
+    linear-gradient(125deg,rgba(14,17,23,0.96) 40%, rgba(30,53,96,0.8) 100%),
+    url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1400&q=80') center/cover no-repeat;
+  padding:160px 64px 80px;
+}
+.services-hero-inner{max-width:1360px;margin:0 auto;}
+
+.services-main{
+  max-width:1360px;margin:0 auto;padding:80px 64px;
+}
+
+.service-block{
+  display:grid;grid-template-columns:1fr 2fr;gap:60px;
+  padding:60px 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  align-items:start;
+}
+.service-block:last-child{border-bottom:none;}
+.service-num{
+  font-family:'Oswald',sans-serif;font-size:80px;font-weight:700;
+  color:rgba(200,146,42,0.1);line-height:1;
+}
+.service-header{
+  display:flex;align-items:center;gap:16px;margin-bottom:20px;
+}
+.service-icon{font-size:28px;}
+.service-header h3{font-size:32px;letter-spacing:1.5px;}
+.service-desc{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:24px;}
+.service-tags{display:flex;flex-wrap:wrap;gap:10px;}
+.tag{
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:7px 14px;
+  background:rgba(37,99,168,0.12);
+  border:1px solid rgba(37,99,168,0.3);
+  color:var(--sky);
+}
+
+/* Process section */
+.process-section{
+  background:#0a1020;
+  padding:80px 64px;
+}
+.process-inner{max-width:1360px;margin:0 auto;}
+.process-inner h2{margin-bottom:8px;}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2px;margin-top:48px;
+}
+.process-step{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  padding:40px 28px;
+  position:relative;
+}
+.step-num{
+  font-family:'Oswald',sans-serif;font-size:56px;font-weight:700;
+  color:rgba(200,146,42,0.12);line-height:1;margin-bottom:16px;
+}
+.process-step h4{
+  font-family:'Oswald',sans-serif;font-size:20px;letter-spacing:1px;
+  margin-bottom:12px;
+}
+.process-step p{font-size:13px;line-height:1.7;color:var(--muted);}
+
+/* ═══════════════════════════════════════════
+   PAGE 4 — REVIEWS
+═══════════════════════════════════════════ */
+#page-reviews{background:var(--ink);}
+
+.reviews-hero{
+  background:
+    linear-gradient(125deg,rgba(14,17,23,0.97) 50%,rgba(13,32,58,0.9) 100%),
+    url('https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?w=1400&q=80') center/cover no-repeat;
+  padding:160px 64px 80px;
+}
+.reviews-hero-inner{max-width:1360px;margin:0 auto;}
+
+.rating-showcase{
+  display:flex;align-items:center;gap:32px;margin-top:40px;
+}
+.big-num{
+  font-family:'Oswald',sans-serif;font-size:100px;font-weight:700;
+  color:var(--gold);line-height:1;
+}
+.rating-details{display:flex;flex-direction:column;gap:6px;}
+.stars-row{display:flex;gap:4px;}
+.star{
+  width:28px;height:28px;background:var(--gold);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+}
+.star.half{background:linear-gradient(90deg,var(--gold) 50%,rgba(200,146,42,0.2) 50%);}
+.rating-sub{
+  font-size:13px;color:var(--muted);letter-spacing:1px;
+}
+.rating-sub strong{color:var(--cream);}
+
+.reviews-main{
+  max-width:1360px;margin:0 auto;
+  padding:80px 64px;
+}
+
+.review-filters{
+  display:flex;gap:12px;margin-bottom:48px;flex-wrap:wrap;
+}
+.filter-btn{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  padding:8px 20px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-weight:600;
+  border:1px solid rgba(255,255,255,0.12);background:transparent;
+  color:var(--muted);transition:all 0.2s;
+}
+.filter-btn.active,
+.filter-btn:hover{
+  border-color:var(--gold);color:var(--gold);
+}
+
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+}
+.review-card{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.07);
+  padding:40px;
+  position:relative;overflow:hidden;
+  transition:border-color 0.3s;
+}
+.review-card:hover{border-color:rgba(200,146,42,0.35);}
+.review-card::before{
+  content:'';
+  position:absolute;top:0;left:0;
+  width:4px;height:0;
+  background:var(--gold);
+  transition:height 0.4s;
+}
+.review-card:hover::before{height:100%;}
+
+.rc-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:20px;
+}
+.rc-reviewer{display:flex;align-items:center;gap:14px;}
+.rc-avatar{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--steel);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Oswald',sans-serif;font-size:18px;color:var(--gold);
+  border:1px solid rgba(200,146,42,0.25);flex-shrink:0;
+}
+.rc-name{
+  font-family:'Oswald',sans-serif;font-size:18px;letter-spacing:0.5px;
+  color:var(--cream);
+}
+.rc-meta{font-size:12px;color:var(--muted);letter-spacing:0.5px;margin-top:2px;}
+.rc-stars{color:var(--gold);font-size:14px;letter-spacing:2px;}
+.rc-date{font-size:11px;color:var(--muted);letter-spacing:1px;}
+.rc-quote{
+  font-family:'Lora',serif;font-style:italic;
+  font-size:15px;line-height:1.85;color:var(--sand);
+  position:relative;padding-left:20px;
+}
+.rc-quote::before{
+  content:'"';
+  position:absolute;left:0;top:-4px;
+  font-size:36px;font-family:'Oswald',sans-serif;
+  color:rgba(200,146,42,0.25);line-height:1;
+}
+.rc-source{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:20px;
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);border-top:1px solid rgba(255,255,255,0.06);
+  padding-top:16px;width:100%;
+}
+
+/* ═══════════════════════════════════════════
+   PAGE 5 — CONTACT
+═══════════════════════════════════════════ */
+#page-contact{background:var(--ink);}
+
+.contact-layout{
+  display:grid;grid-template-columns:1fr 1.5fr;
+  min-height:100vh;
+}
+.contact-sidebar{
+  background:var(--navy);
+  padding:140px 56px 80px;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  border-right:1px solid rgba(200,146,42,0.15);
+}
+.contact-sidebar h1{font-size:clamp(44px,5vw,72px);margin-bottom:12px;}
+.contact-sidebar .lead{
+  font-family:'Lora',serif;font-style:italic;
+  font-size:17px;line-height:1.8;color:var(--sand);margin-bottom:48px;
+}
+
+.contact-info-block{margin-bottom:32px;}
+.cib-label{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;font-weight:600;
+}
+.cib-val{font-size:16px;color:var(--cream);line-height:1.6;font-weight:500;}
+.cib-val small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px;}
+
+.hours-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:8px;
+}
+.hour-row{
+  display:flex;justify-content:space-between;
+  font-size:13px;color:var(--muted);
+  padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.hour-row .day{font-weight:500;color:var(--sand);}
+
+.contact-form-side{
+  padding:120px 64px 80px;
+  background:var(--ink);
+}
+.form-head{
+  font-family:'Oswald',sans-serif;font-size:32px;letter-spacing:2px;
+  margin-bottom:8px;
+}
+.form-sub{font-size:14px;color:var(--muted);margin-bottom:40px;}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{
+  display:flex;flex-direction:column;margin-bottom:20px;
+}
+.form-group label{
+  font-size:10px;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px;font-weight:600;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.09);
+  color:var(--cream);
+  padding:14px 18px;
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  outline:none;
+  transition:border-color 0.2s,background 0.2s;
+  appearance:none;-webkit-appearance:none;
+}
+.form-group select option{background:var(--navy);}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  border-color:var(--gold);
+  background:rgba(200,146,42,0.04);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:rgba(140,128,112,0.5);}
+.form-group textarea{resize:vertical;min-height:130px;}
+
+.submit-row{
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:8px;
+}
+.submit-btn{
+  background:var(--gold);color:var(--ink);
+  padding:17px 48px;
+  font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  border:none;cursor:pointer;
+  transition:background 0.2s,transform 0.15s;
+}
+.submit-btn:hover{background:var(--amber);transform:translateY(-2px);}
+.submit-note{font-size:12px;color:var(--muted);}
+
+.form-success{
+  display:none;text-align:center;padding:48px;
+}
+.form-success.show{display:block;}
+.success-icon{font-size:56px;margin-bottom:20px;}
+.form-success h3{
+  font-family:'Oswald',sans-serif;font-size:36px;letter-spacing:2px;
+  color:var(--gold);margin-bottom:12px;
+}
+.form-success p{color:var(--muted);font-size:15px;line-height:1.7;}
+.form-success .phone{
+  display:inline-block;margin-top:20px;
+  font-family:'Oswald',sans-serif;font-size:28px;color:var(--cream);letter-spacing:2px;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{
+  background:#070b12;
+  border-top:1px solid rgba(200,146,42,0.12);
+  padding:40px 64px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+}
+.footer-logo{
+  font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;
+  letter-spacing:3px;color:var(--cream);
+}
+.footer-logo em{color:var(--gold);font-style:normal;}
+.footer-copy{font-size:12px;color:var(--muted);letter-spacing:1px;}
+.footer-nav{display:flex;gap:28px;}
+.footer-nav button{
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);background:none;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-weight:500;
+  transition:color 0.2s;
+}
+.footer-nav button:hover{color:var(--gold);}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.anim{
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+}
+.anim.in{opacity:1;transform:translateY(0);}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:1024px){
+  nav{padding:0 24px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .page-wrap,
+  .about-body,.team-strip,
+  .services-main,.reviews-main{padding-left:24px;padding-right:24px;}
+  .about-hero,.services-hero,.reviews-hero{padding-left:24px;padding-right:24px;}
+  .process-section{padding-left:24px;padding-right:24px;}
+  .about-body{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .service-block{grid-template-columns:1fr;gap:12px;}
+  .service-num{font-size:44px;}
+  .process-steps{grid-template-columns:1fr 1fr;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .contact-layout{grid-template-columns:1fr;}
+  .contact-sidebar{padding:120px 24px 48px;}
+  .contact-form-side{padding:48px 24px 80px;}
+  footer{padding:32px 24px;}
+  .home-features{grid-template-columns:1fr;}
+  .stat-strip{gap:28px;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  h1{font-size:52px;}
+  h2{font-size:36px;}
+  .stat-strip{flex-wrap:wrap;justify-content:center;}
+  .stat-sep{display:none;}
+  .team-grid{grid-template-columns:1fr;}
+  .rating-showcase{flex-wrap:wrap;}
+  .big-num{font-size:72px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">PROJECT <em>BLUE</em></div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('about')">About</button>
+    <button class="nav-link" onclick="showPage('services')">Services</button>
+    <button class="nav-link" onclick="showPage('reviews')">Reviews</button>
+    <button class="nav-cta" onclick="showPage('contact')">Get a Quote</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-link active" onclick="showPage('home');toggleMenu()">Home</button>
+  <button class="mobile-link" onclick="showPage('about');toggleMenu()">About</button>
+  <button class="mobile-link" onclick="showPage('services');toggleMenu()">Services</button>
+  <button class="mobile-link" onclick="showPage('reviews');toggleMenu()">Reviews</button>
+  <button class="mobile-link" onclick="showPage('contact');toggleMenu()">Get a Quote</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — HOME
+══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Orange County, CA · Licensed &amp; Insured</div>
+      <h1>
+        WE BUILD<br>
+        <span class="line2">Dreams.</span><br>
+        WE BUILD LEGACIES.
+      </h1>
+      <p class="hero-desc">From house flips to custom ground-up construction — Project Blue Construction Group brings fine detail and perfection to every single project.</p>
+      <div class="hero-btns">
+        <button class="btn btn-gold" onclick="showPage('contact')">Get a Free Quote</button>
+        <button class="btn btn-outline" onclick="showPage('services')">Explore Services</button>
+      </div>
+    </div>
+    <div class="stat-strip">
+      <div class="stat-item">
+        <div class="stat-num">15+</div>
+        <div class="stat-lbl">Years Active</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-lbl">Projects Done</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-num">4.8★</div>
+        <div class="stat-lbl">Yelp Rating</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-num">OC</div>
+        <div class="stat-lbl">Based in Orange, CA</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+    <div style="text-align:center;max-width:680px;margin:0 auto 64px;">
+      <span class="eyebrow">What We Do Best</span>
+      <h2>THREE PILLARS OF <span class="gold">EXCELLENCE</span></h2>
+      <div class="divider center"></div>
+      <p style="font-family:'Lora',serif;font-style:italic;color:var(--muted);font-size:17px;line-height:1.8;">Residential. Commercial. Development. We handle it all with one mission — perfection.</p>
+    </div>
+    <div class="home-features">
+      <div class="hf-card anim" onclick="showPage('services')">
+        <span class="hf-icon">🏗️</span>
+        <h3>NEW CONSTRUCTION</h3>
+        <p>We build homes from the ground up. Full oversight from permits and foundation to final finishes. No detail too small, no project too large.</p>
+        <span class="hf-arrow">Learn More →</span>
+      </div>
+      <div class="hf-card anim" onclick="showPage('services')">
+        <span class="hf-icon">🔨</span>
+        <h3>HOUSE FLIPPING</h3>
+        <p>Fast timelines, smart ROI-focused renovation strategies, and quality that holds up to inspection. The go-to partner for serious investors in Orange County.</p>
+        <span class="hf-arrow">Learn More →</span>
+      </div>
+      <div class="hf-card anim" onclick="showPage('services')">
+        <span class="hf-icon">🍳</span>
+        <h3>REMODELING</h3>
+        <p>Kitchens, bathrooms, bedrooms, additions, ADUs — full interior and exterior transformations that add real value and joy to your home.</p>
+        <span class="hf-arrow">Learn More →</span>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:80px;padding:60px 40px;background:rgba(200,146,42,0.05);border:1px solid rgba(200,146,42,0.15);">
+      <span class="eyebrow">Ready to Start?</span>
+      <h2 style="max-width:500px;margin:0 auto 16px;">LET'S TALK ABOUT YOUR PROJECT</h2>
+      <p style="color:var(--muted);margin-bottom:32px;font-size:15px;">Free consultations, transparent quotes, and honest timelines.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="showPage('contact')">Contact Us Today</button>
+        <button class="btn btn-outline" onclick="showPage('reviews')">Read Our Reviews</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">PROJECT <em>BLUE</em> CONSTRUCTION</div>
+    <div class="footer-copy">© 2025 Project Blue Construction Group · Orange, CA 92865</div>
+    <div class="footer-nav">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('services')">Services</button>
+      <button onclick="showPage('reviews')">Reviews</button>
+      <button onclick="showPage('contact')">Contact</button>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — ABOUT
+══════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <div class="about-hero">
+    <div class="about-hero-inner">
+      <span class="eyebrow">Our Story</span>
+      <h1>BUILT ON<br><span class="gold">PERFECTION</span></h1>
+      <div class="divider"></div>
+      <p class="lead">Specializing in residential, commercial, and development projects across Orange County — with fine detail and craftsmanship at the heart of everything we do.</p>
+    </div>
+  </div>
+
+  <div class="about-body">
+    <div class="about-img-wrap anim">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Construction work">
+      <div class="about-img-caption">Framing, Trusses &amp; Structural Work · Orange, CA</div>
+    </div>
+    <div class="about-text-col anim">
+      <span class="eyebrow">Who We Are</span>
+      <h2>PROJECT BLUE CONSTRUCTION GROUP</h2>
+      <div class="divider"></div>
+      <p>Project Blue Construction Group is a full-service licensed general contractor headquartered in Orange, CA. We serve homeowners, real estate investors, and commercial property owners across all of Orange County.</p>
+      <p>Our expertise spans the full construction spectrum — from ground-up custom home builds and investment property flips, to complete kitchen and bathroom remodels, room additions, ADUs, roofing, and window installations.</p>
+      <p>Every project we take on, regardless of scope, receives the same commitment: fine detail, clear communication, honest pricing, and work that stands the test of time. That's the Project Blue promise.</p>
+
+      <div class="value-list">
+        <div class="value-item">
+          <div class="value-num">01</div>
+          <div class="value-body">
+            <h4>CRAFTSMANSHIP FIRST</h4>
+            <p>We don't cut corners. From framing to finish work, every element is executed with precision and care that shows in the final product.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">02</div>
+          <div class="value-body">
+            <h4>TRANSPARENT COMMUNICATION</h4>
+            <p>You'll always know exactly where your project stands. We provide detailed estimates with photos, regular updates, and direct access to our team.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">03</div>
+          <div class="value-body">
+            <h4>ON TIME &amp; ON BUDGET</h4>
+            <p>We respect your time and your investment. Our scheduling discipline and resource planning mean projects finish when promised.</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="showPage('contact')">Work With Us</button>
+    </div>
+  </div>
+
+  <div class="team-strip">
+    <span class="eyebrow">Our Capabilities</span>
+    <h2>LICENSED IN EVERYTHING<br><span class="gold">YOU NEED</span></h2>
+    <div class="divider"></div>
+    <div class="team-grid">
+      <div class="team-card anim">
+        <div class="team-icon">🏠</div>
+        <h3>Residential</h3>
+        <div class="role">Homes &amp; Living Spaces</div>
+        <p>New builds, remodels, additions, ADUs, and everything in between. If it's your home, we treat it with care.</p>
+      </div>
+      <div class="team-card anim">
+        <div class="team-icon">🏢</div>
+        <h3>Commercial</h3>
+        <div class="role">Business Properties</div>
+        <p>Tenant improvements, exterior renovations, stucco, paint, structural work — completed with minimal disruption.</p>
+      </div>
+      <div class="team-card anim">
+        <div class="team-icon">📐</div>
+        <h3>Development</h3>
+        <div class="role">Investment &amp; Growth</div>
+        <p>From investor flips to multi-unit developments, we understand ROI and deliver quality that sells and rents.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">PROJECT <em>BLUE</em> CONSTRUCTION</div>
+    <div class="footer-copy">© 2025 Project Blue Construction Group · Orange, CA 92865</div>
+    <div class="footer-nav">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('services')">Services</button>
+      <button onclick="showPage('reviews')">Reviews</button>
+      <button onclick="showPage('contact')">Contact</button>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 3 — SERVICES
+══════════════════════════════════════════ -->
+<div id="page-services" class="page">
+
+  <div class="services-hero">
+    <div class="services-hero-inner">
+      <span class="eyebrow">What We Offer</span>
+      <h1>OUR<br><span class="gold">SERVICES</span></h1>
+      <div class="divider"></div>
+      <p style="font-family:'Lora',serif;font-style:italic;font-size:19px;color:var(--sand);max-width:600px;line-height:1.8;">From rooftop to foundation, framing to finishes — one team, every trade, zero compromises.</p>
+    </div>
+  </div>
+
+  <div class="services-main">
+    <div class="service-block anim">
+      <div class="service-num">01</div>
+      <div>
+        <div class="service-header">
+          <span class="service-icon">🏗️</span>
+          <h3>NEW HOME CONSTRUCTION</h3>
+        </div>
+        <p class="service-desc">We build custom homes from the ground up across Orange County. Our team manages every phase: permits, grading, foundation, framing, MEP rough-in, insulation, drywall, exterior finishes, and interior finish work. One coordinated crew, start to finish — so nothing falls through the cracks and your timeline stays on track.</p>
+        <div class="service-tags">
+          <span class="tag">Custom Homes</span>
+          <span class="tag">Framing &amp; Trusses</span>
+          <span class="tag">Foundations</span>
+          <span class="tag">Permit Management</span>
+          <span class="tag">Full Oversight</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-block anim">
+      <div class="service-num">02</div>
+      <div>
+        <div class="service-header">
+          <span class="service-icon">🔨</span>
+          <h3>HOUSE FLIPPING &amp; INVESTMENT PROPERTIES</h3>
+        </div>
+        <p class="service-desc">We're the contractor serious investors trust on their flips. We know what buyers want and what buyers pay for. Our renovation strategies are designed to maximize ARV with smart material choices and fast, reliable timelines. We've helped dozens of investors in Orange County deliver standout flips — on budget and ready to list.</p>
+        <div class="service-tags">
+          <span class="tag">Investor Flips</span>
+          <span class="tag">Full Renovation</span>
+          <span class="tag">ARV Strategy</span>
+          <span class="tag">Fast Turnaround</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-block anim">
+      <div class="service-num">03</div>
+      <div>
+        <div class="service-header">
+          <span class="service-icon">🍳</span>
+          <h3>KITCHEN &amp; BATHROOM REMODELS</h3>
+        </div>
+        <p class="service-desc">From a cosmetic refresh to a full gut-and-rebuild, we transform kitchens and bathrooms into spaces that look and function beautifully. We handle custom cabinetry, countertops, tile, plumbing, electrical, lighting, paint — every last detail. Our tile work in particular has been called "art" by our customers.</p>
+        <div class="service-tags">
+          <span class="tag">Kitchen Remodel</span>
+          <span class="tag">Bathroom Remodel</span>
+          <span class="tag">Custom Cabinetry</span>
+          <span class="tag">Tile &amp; Stone</span>
+          <span class="tag">Countertops</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-block anim">
+      <div class="service-num">04</div>
+      <div>
+        <div class="service-header">
+          <span class="service-icon">🏠</span>
+          <h3>ADDITIONS &amp; ADUs</h3>
+        </div>
+        <p class="service-desc">Need more space? We design and build seamlessly integrated room additions, second-story additions, detached and attached garages, and fully permitted ADU / guest house structures. Our ADU clients often have tenants in place within weeks of completion. We handle every permit, every inspection, every detail.</p>
+        <div class="service-tags">
+          <span class="tag">Room Additions</span>
+          <span class="tag">ADU / Guest House</span>
+          <span class="tag">Garage Additions</span>
+          <span class="tag">Second Story</span>
+          <span class="tag">Bedroom Additions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-block anim">
+      <div class="service-num">05</div>
+      <div>
+        <div class="service-header">
+          <span class="service-icon">🪟</span>
+          <h3>ROOFING &amp; WINDOWS</h3>
+        </div>
+        <p class="service-desc">We install, repair, and replace roofing systems across Orange County — including tile, shingle, flat roofs, and underlayment replacement. Our window installation team handles energy-efficient window replacements that improve comfort, curb appeal, and home value. Fast scheduling, fair pricing, and spotless workmanship.</p>
+        <div class="service-tags">
+          <span class="tag">Roof Replacement</span>
+          <span class="tag">Tile &amp; Shingle</span>
+          <span class="tag">Underlayment</span>
+          <span class="tag">Window Install</span>
+          <span class="tag">Energy Efficient</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-block anim">
+      <div class="service-num">06</div>
+      <div>
+        <div class="service-header">
+          <span class="service-icon">🏢</span>
+          <h3>COMMERCIAL &amp; EXTERIOR WORK</h3>
+        </div>
+        <p class="service-desc">Project Blue handles commercial tenant improvements, exterior facelifts, full stucco and paint work, scaffolding, and structural renovations. Whether you're refreshing a storefront or building out a new commercial space, we bring the same detail-oriented approach we apply to every residential project.</p>
+        <div class="service-tags">
+          <span class="tag">Commercial TI</span>
+          <span class="tag">Stucco &amp; Paint</span>
+          <span class="tag">Exterior Work</span>
+          <span class="tag">Scaffolding</span>
+          <span class="tag">Decks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="process-section">
+    <div class="process-inner">
+      <span class="eyebrow">How It Works</span>
+      <h2>OUR PROCESS</h2>
+      <div class="divider"></div>
+      <div class="process-steps">
+        <div class="process-step anim">
+          <div class="step-num">1</div>
+          <h4>FREE CONSULTATION</h4>
+          <p>Call or message us. We'll discuss your project, your goals, and your timeline — no pressure, no obligation.</p>
+        </div>
+        <div class="process-step anim">
+          <div class="step-num">2</div>
+          <h4>DETAILED ESTIMATE</h4>
+          <p>We provide a thorough written estimate with line items, photos, and clear scope — so you always know what you're getting.</p>
+        </div>
+        <div class="process-step anim">
+          <div class="step-num">3</div>
+          <h4>SCHEDULED &amp; BUILT</h4>
+          <p>We show up when we say we will. Our crew works efficiently and communicates throughout every phase of construction.</p>
+        </div>
+        <div class="process-step anim">
+          <div class="step-num">4</div>
+          <h4>YOUR DREAM DELIVERED</h4>
+          <p>We don't walk away until every detail is perfect and you're completely satisfied with the result.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:56px;">
+        <button class="btn btn-gold" onclick="showPage('contact')">Start Your Project Today</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">PROJECT <em>BLUE</em> CONSTRUCTION</div>
+    <div class="footer-copy">© 2025 Project Blue Construction Group · Orange, CA 92865</div>
+    <div class="footer-nav">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('services')">Services</button>
+      <button onclick="showPage('reviews')">Reviews</button>
+      <button onclick="showPage('contact')">Contact</button>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 4 — REVIEWS
+══════════════════════════════════════════ -->
+<div id="page-reviews" class="page">
+
+  <div class="reviews-hero">
+    <div class="reviews-hero-inner">
+      <span class="eyebrow">Happy Customers</span>
+      <h1>REAL REVIEWS<br><span class="gold">REAL RESULTS</span></h1>
+      <div class="divider"></div>
+      <div class="rating-showcase">
+        <div class="big-num">4.8</div>
+        <div class="rating-details">
+          <div class="stars-row">
+            <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star half"></div>
+          </div>
+          <div class="rating-sub">Based on <strong>verified Yelp reviews</strong></div>
+          <div class="rating-sub">Orange, CA · Serving all of Orange County</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-main">
+    <div class="review-filters">
+      <button class="filter-btn active">All Reviews</button>
+      <button class="filter-btn">5 Stars ★★★★★</button>
+      <button class="filter-btn">Remodeling</button>
+      <button class="filter-btn">Roofing</button>
+      <button class="filter-btn">Commercial</button>
+    </div>
+
+    <div class="reviews-grid">
+
+      <!-- Mary G -->
+      <div class="review-card anim">
+        <div class="rc-header">
+          <div class="rc-reviewer">
+            <div class="rc-avatar">MG</div>
+            <div>
+              <div class="rc-name">Mary G.</div>
+              <div class="rc-meta">CA · 3 Home Improvement Reviews</div>
+              <div class="rc-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="rc-date">Jan 7, 2026</div>
+        </div>
+        <p class="rc-quote">I can't say enough good things. I'm a realtor and needed a roofing estimate for a million dollar home — I called one local roofer and was ghosted. Darryl Kelly met me at the house on fairly short notice. He was on time, intelligent, knowledgeable, and very personable. There was an odd, discontinued roof that baffled even the home inspector, and Darryl identified it immediately. He delivered three estimates for different roofs and aerial shots of the property in two days. 100% will call them the next time I need a roofer.</p>
+        <div class="rc-source">⭐ Verified Yelp Review · Roofing</div>
+      </div>
+
+      <!-- Jeff W -->
+      <div class="review-card anim">
+        <div class="rc-header">
+          <div class="rc-reviewer">
+            <div class="rc-avatar">JW</div>
+            <div>
+              <div class="rc-name">Jeff W.</div>
+              <div class="rc-meta">Brea, CA · 22 Reviews</div>
+              <div class="rc-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="rc-date">Apr 2, 2025</div>
+        </div>
+        <p class="rc-quote">Howard and Sons were so amazing to work with. I had a roof issue for a commercial tenant and the work was done professionally and with first class service. Shout out to Darryl who was the first tech on site and unprompted went to introduce himself to the manager and provide clear communication. I recommend them for any roofing needs!</p>
+        <div class="rc-source">⭐ Verified Yelp Review · Commercial Roofing</div>
+      </div>
+
+      <!-- B.L. -->
+      <div class="review-card anim">
+        <div class="rc-header">
+          <div class="rc-reviewer">
+            <div class="rc-avatar">BL</div>
+            <div>
+              <div class="rc-name">B. L.</div>
+              <div class="rc-meta">Grand Terrace, CA · 7 Home Improvement Reviews</div>
+              <div class="rc-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="rc-date">Dec 12, 2023</div>
+        </div>
+        <p class="rc-quote">Cesar of Howard &amp; Sons is professional, communicative and detailed. I recommend you call them in regards to your roofing needs.</p>
+        <div class="rc-source">⭐ Verified Yelp Review · Roofing</div>
+      </div>
+
+      <!-- Gary W -->
+      <div class="review-card anim">
+        <div class="rc-header">
+          <div class="rc-reviewer">
+            <div class="rc-avatar">GW</div>
+            <div>
+              <div class="rc-name">Gary W.</div>
+              <div class="rc-meta">Santa Monica, CA · Elite 26 · 18 Reviews</div>
+              <div class="rc-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="rc-date">Jun 28, 2023</div>
+        </div>
+        <p class="rc-quote">5-star service. Dustin and the crew are excellent. They were prompt, reasonably priced and professional. They communicated well, scheduled us quickly, showed up early, worked hard, and stayed in constant communication as the work progressed. They delivered it all effectively and provided an offer for work less than competitors — and they delivered! I would recommend Dustin and the team to anyone, without hesitation.</p>
+        <div class="rc-source">⭐ Verified Yelp Review · Roofing &amp; Gutters</div>
+      </div>
+
+      <!-- Linda J -->
+      <div class="review-card anim">
+        <div class="rc-header">
+          <div class="rc-reviewer">
+            <div class="rc-avatar">LJ</div>
+            <div>
+              <div class="rc-name">Linda J.</div>
+              <div class="rc-meta">Running Springs, CA · 6 Reviews</div>
+              <div class="rc-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="rc-date">Aug 16, 2021</div>
+        </div>
+        <p class="rc-quote">Very professional and friendly staff. Great experience and communication from start to finish. Would definitely recommend them to family and friends.</p>
+        <div class="rc-source">⭐ Verified Yelp Review · General Construction</div>
+      </div>
+
+      <!-- Ana S -->
+      <div class="review-card anim">
+        <div class="rc-header">
+          <div class="rc-reviewer">
+            <div class="rc-avatar">AS</div>
+            <div>
+              <div class="rc-name">Ana S.</div>
+              <div class="rc-meta">Riverside, CA · 19 Reviews</div>
+              <div class="rc-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="rc-date">Dec 29, 2020</div>
+        </div>
+        <p class="rc-quote">As a property manager with a portfolio of 150+ single-family residences, it is key to have a professional group of vendors. They have met my expectations and more. 1 — Very well priced. 2 — Very detailed estimates with tons of pictures. 3 — Excellent customer service with over-the-top follow-ups. I have used them for simple repairs to apartment complexes' full roof replacement. Thank you, team!</p>
+        <div class="rc-source">⭐ Verified Yelp Review · Property Management / Roofing</div>
+      </div>
+
+      <!-- Jane P -->
+      <div class="review-card anim">
+        <div class="rc-header">
+          <div class="rc-reviewer">
+            <div class="rc-avatar">JP</div>
+            <div>
+              <div class="rc-name">Jane P.</div>
+              <div class="rc-meta">Colton, CA · 39 Reviews</div>
+              <div class="rc-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="rc-date">Aug 19, 2022</div>
+        </div>
+        <p class="rc-quote">Our tile roof is over 30 years old and started to leak and show wear and tear. They were certainly the best choice in fixing the problem and providing us with great results. Highly professional, showed great workmanship, and prices were very reasonable. We would definitely refer them to our friends and family. Thank you for the fantastic job!</p>
+        <div class="rc-source">⭐ Verified Yelp Review · Roofing</div>
+      </div>
+
+      <!-- Rob C -->
+      <div class="review-card anim">
+        <div class="rc-header">
+          <div class="rc-reviewer">
+            <div class="rc-avatar">RC</div>
+            <div>
+              <div class="rc-name">Rob C.</div>
+              <div class="rc-meta">Huntington Beach, CA · 12 Reviews</div>
+              <div class="rc-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="rc-date">Jun 8, 2022</div>
+        </div>
+        <p class="rc-quote">They put on a new roof for us and I was very happy with their services. Quality was excellent. They were prompt and finished the job on time. The crew's attitude was superb and I highly recommend them. The sales guy was very knowledgeable and gave me a very nice price.</p>
+        <div class="rc-source">⭐ Verified Yelp Review · Roof Replacement</div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:64px;padding:48px;background:rgba(200,146,42,0.05);border:1px solid rgba(200,146,42,0.12);">
+      <span class="eyebrow">Satisfied?</span>
+      <h2 style="margin-bottom:12px;">READY TO BE OUR<br><span class="gold">NEXT HAPPY CUSTOMER?</span></h2>
+      <p style="color:var(--muted);margin-bottom:32px;">Join hundreds of Orange County homeowners and investors who trust Project Blue.</p>
+      <button class="btn btn-gold" onclick="showPage('contact')">Get Your Free Quote</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">PROJECT <em>BLUE</em> CONSTRUCTION</div>
+    <div class="footer-copy">© 2025 Project Blue Construction Group · Orange, CA 92865</div>
+    <div class="footer-nav">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('services')">Services</button>
+      <button onclick="showPage('reviews')">Reviews</button>
+      <button onclick="showPage('contact')">Contact</button>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 5 — CONTACT
+══════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <div class="contact-layout">
+    <!-- Sidebar -->
+    <div class="contact-sidebar">
+      <span class="eyebrow">Reach Out</span>
+      <h1>LET'S<br><span class="gold">BUILD</span><br>TOGETHER</h1>
+      <div class="divider"></div>
+      <p class="lead">Free consultations. Honest quotes. Work that lasts. Call us or fill out the form and we'll get back to you within one business day.</p>
+
+      <div class="contact-info-block">
+        <div class="cib-label">Phone</div>
+        <div class="cib-val">(714) 473-4409</div>
+      </div>
+
+      <div class="contact-info-block">
+        <div class="cib-label">Location</div>
+        <div class="cib-val">Orange, CA 92865<small>Serving all of Orange County</small></div>
+      </div>
+
+      <div class="contact-info-block">
+        <div class="cib-label">Business Hours</div>
+        <div class="hours-grid">
+          <div class="hour-row"><span class="day">Mon</span><span>7:00 AM – 5:00 PM</span></div>
+          <div class="hour-row"><span class="day">Tue</span><span>7:00 AM – 5:00 PM</span></div>
+          <div class="hour-row"><span class="day">Wed</span><span>7:00 AM – 5:00 PM</span></div>
+          <div class="hour-row"><span class="day">Thu</span><span>7:00 AM – 5:00 PM</span></div>
+          <div class="hour-row"><span class="day">Fri</span><span>7:00 AM – 5:00 PM</span></div>
+          <div class="hour-row"><span class="day">Sat</span><span>7:00 AM – 4:00 PM</span></div>
+          <div class="hour-row"><span class="day">Sun</span><span style="color:var(--muted)">Closed</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;padding:20px 24px;background:rgba(200,146,42,0.08);border-left:3px solid var(--gold);">
+        <div style="font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">License &amp; Insurance</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;">Project Blue Construction Group is fully licensed and insured in the State of California. All work is permitted and code-compliant.</div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="contact-form-side">
+      <div id="contact-form-wrap">
+        <div class="form-head">REQUEST A FREE QUOTE</div>
+        <p class="form-sub">Tell us about your project and we'll be in touch within 1 business day.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="(714) 000-0000">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>City / Neighborhood</label>
+          <input type="text" placeholder="Orange, Anaheim, Irvine, Tustin...">
+        </div>
+        <div class="form-group">
+          <label>What Are You Contacting Us About?</label>
+          <select>
+            <option value="" disabled selected>Select a service...</option>
+            <option>New Home Construction (Ground Up)</option>
+            <option>House Flip / Investment Property Renovation</option>
+            <option>Kitchen Remodel</option>
+            <option>Bathroom Remodel</option>
+            <option>Bedroom Remodel</option>
+            <option>Home Addition / Room Addition</option>
+            <option>ADU / Guest House Construction</option>
+            <option>Detached Garage Construction</option>
+            <option>Garage Remodel / Conversion</option>
+            <option>Deck Construction</option>
+            <option>Roofing — New Roof / Replacement</option>
+            <option>Roofing — Repair / Leak</option>
+            <option>Windows Installation / Replacement</option>
+            <option>Stucco &amp; Exterior Work</option>
+            <option>Commercial Project</option>
+            <option>General Renovation / Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Project</label>
+          <textarea placeholder="Describe your project, rough timeline, budget range, or any specific questions you have..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>How Did You Hear About Us?</label>
+          <select>
+            <option value="" disabled selected>Select one...</option>
+            <option>Yelp</option>
+            <option>Google</option>
+            <option>Referral from Friend / Family</option>
+            <option>Saw Our Work in the Neighborhood</option>
+            <option>Social Media</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="submit-row">
+          <button class="submit-btn" onclick="submitContactForm()">Send My Request →</button>
+          <span class="submit-note">We respond within 1 business day.</span>
+        </div>
+      </div>
+
+      <div class="form-success" id="contact-success">
+        <div class="success-icon">✅</div>
+        <h3>REQUEST RECEIVED!</h3>
+        <p>Thank you for reaching out to Project Blue Construction Group.<br>We'll contact you within 1 business day to schedule your free consultation.</p>
+        <div class="phone">(714) 473-4409</div>
+        <div style="margin-top:32px;">
+          <button class="btn btn-outline" onclick="showPage('reviews')">Read Our Reviews</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">PROJECT <em>BLUE</em> CONSTRUCTION</div>
+    <div class="footer-copy">© 2025 Project Blue Construction Group · Orange, CA 92865</div>
+    <div class="footer-nav">
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('services')">Services</button>
+      <button onclick="showPage('reviews')">Reviews</button>
+      <button onclick="showPage('contact')">Contact</button>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script>
+const pages = ['home','about','services','reviews','contact'];
+
+function showPage(name){
+  // Hide all pages
+  pages.forEach(p=>{
+    document.getElementById('page-'+p).classList.remove('active');
+  });
+  // Show target
+  const target = document.getElementById('page-'+name);
+  target.classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+
+  // Update nav links
+  document.querySelectorAll('.nav-link').forEach(btn=>{
+    btn.classList.toggle('active', btn.textContent.toLowerCase().trim() === name || 
+      (name==='contact' && btn.textContent.toLowerCase().includes('quote')) ||
+      (name==='home' && btn.textContent.toLowerCase()==='home'));
+  });
+  document.querySelectorAll('.mobile-link').forEach(btn=>{
+    btn.classList.toggle('active',
+      btn.textContent.toLowerCase().trim() === name ||
+      (name==='contact' && btn.textContent.toLowerCase().includes('quote'))
+    );
+  });
+
+  // Trigger animations
+  setTimeout(()=>{
+    target.querySelectorAll('.anim').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('in'), i*80);
+    });
+  },50);
+}
+
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function submitContactForm(){
+  document.getElementById('contact-form-wrap').style.display='none';
+  document.getElementById('contact-success').classList.add('show');
+}
+
+// Filter buttons (visual only)
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// Init animations on first load
+setTimeout(()=>{
+  document.querySelectorAll('#page-home .anim').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('in'),200+i*100);
+  });
+},300);
+
+// Close mobile menu on outside click
+document.addEventListener('click',(e)=>{
+  const menu = document.getElementById('mobileMenu');
+  if(menu.classList.contains('open') && !menu.contains(e.target) && !e.target.closest('.hamburger')){
+    menu.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
