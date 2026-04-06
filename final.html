@@ -1373,18 +1373,22 @@ footer{
 
     <!-- Form -->
     <div class="contact-form-side">
-      <div id="contact-form-wrap">
+      <form id="contact-form-wrap" action="https://formsubmit.co/Aamezcua@projectbluecg.com." method="POST">
         <div class="form-head">REQUEST A FREE QUOTE</div>
         <p class="form-sub">Tell us about your project and we'll be in touch within 1 business day.</p>
 
         <div class="form-row">
           <div class="form-group">
             <label>First Name</label>
-            <input type="text" placeholder="John">
+            <input type="text" name="first_name" placeholder="John">
+            <input type="text" name="last_name" placeholder="Smith">
           </div>
           <div class="form-group">
             <label>Last Name</label>
             <input type="text" placeholder="Smith">
+            <input type="tel" name="phone" placeholder="(714) 000-0000">
+            <input type="email" name="email" placeholder="john@email.com">
+            <input type="text" name="city" placeholder="Orange, Anaheim, Irvine, Tustin...">
           </div>
         </div>
         <div class="form-row">
@@ -1403,7 +1407,7 @@ footer{
         </div>
         <div class="form-group">
           <label>What Are You Contacting Us About?</label>
-          <select>
+          <select name="service">
             <option value="" disabled selected>Select a service...</option>
             <option>New Home Construction (Ground Up)</option>
             <option>House Flip / Investment Property Renovation</option>
@@ -1440,11 +1444,14 @@ footer{
           </select>
         </div>
         <div class="submit-row">
-          <button class="submit-btn" onclick="submitContactForm()">Send My Request →</button>
+       <button type="submit" class="submit-btn">Send My Request →</button>
           <span class="submit-note">We respond within 1 business day.</span>
         </div>
       </div>
-
+</form
+      <input type="hidden" name="_subject" value="New Project Blue Lead!">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
       <div class="form-success" id="contact-success">
         <div class="success-icon">✅</div>
         <h3>REQUEST RECEIVED!</h3>
